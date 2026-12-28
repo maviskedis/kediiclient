@@ -28,7 +28,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.entity.effect.MobEffects;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,7 +41,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-public class KediClient120 implements ClientModInitializer {
+public class ExampleModClient implements ClientModInitializer {
 	static final int ACCENT = 0xFF66FFAA;
 	static KeyMapping menuKey, zoomKey;
 
