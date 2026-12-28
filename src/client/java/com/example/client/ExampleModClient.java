@@ -43,6 +43,8 @@ import java.util.UUID;
 
 public class ExampleModClient implements ClientModInitializer {
 	static final int ACCENT = 0xFF66FFAA;
+	static final int[] THEMES = { 0xFF66FFAA, 0xFF55AAFF, 0xFFFF55AA, 0xFFFFAA33, 0xFFAA66FF, 0xFFFFFFFF };
+	static int accentColor() { return THEMES[Math.max(0, Math.min(THEMES.length - 1, hud == null ? 0 : (int) hud.theme.value))]; }
 	static KeyMapping menuKey, zoomKey;
 
 	static QualityCat quality;
@@ -388,6 +390,10 @@ public class ExampleModClient implements ClientModInitializer {
 		BoolSetting memory = b("RAM kullanimi", false);
 		BoolSetting totemCounter = b("Totem sayaci", true);
 		BoolSetting watermark = b("Isim yazisi", true);
+		IntSetting hudX = f("HUD X konumu", 3f, 0f, 500f);
+		IntSetting hudY = f("HUD Y konumu", 20f, 0f, 400f);
+		IntSetting hudScale = f("HUD boyutu (%)", 100f, 50f, 200f);
+		IntSetting theme = f("Tema rengi (0-5)", 0f, 0f, 5f);
 
 		HudCat() {
 			super("HUD");
@@ -465,8 +471,8 @@ public class ExampleModClient implements ClientModInitializer {
 		if (hud.watermark.value) {
 			String t = "KediClient";
 			g.fill(3, 3, 3 + mc.font.width(t) + 8, 15, 0xA0101810);
-			g.fill(3, 3, 5, 15, ACCENT);
-			g.drawString(mc.font, t, 8, 6, ACCENT);
+			g.fill(3, 3, 5, 15, accentColor());
+			g.drawString(mc.font, t, 8, 6, accentColor());
 		}
 
 		List<String> lines = new ArrayList<>();
@@ -496,20 +502,25 @@ public class ExampleModClient implements ClientModInitializer {
 			}
 			lines.add("Totem: " + n);
 		}
-		int iy = 20;
+		int scalePct = (int) hud.hudScale.value;
+		g.pose().pushPose();
+		g.pose().translate(hud.hudX.value, hud.hudY.value, 0);
+		g.pose().scale(scalePct / 100.0f, scalePct / 100.0f, 1.0f);
+		int iy = 0;
 		for (String line : lines) {
 			int w = mc.font.width(line) + 6;
-			g.fill(3, iy, 3 + w, iy + 11, 0x90000000);
-			g.drawString(mc.font, line, 8, iy + 2, 0xFFE0E0E0);
+			g.fill(0, iy, w, iy + 11, 0x90000000);
+			g.drawString(mc.font, line, 5, iy + 2, 0xFFE0E0E0);
 			iy += 11;
 		}
+		g.pose().popPose();
 
 		if (visual.blockIndicator.value && mc.hitResult instanceof BlockHitResult bhr && mc.level != null) {
 			BlockPos bp = bhr.getBlockPos();
 			BlockState st = mc.level.getBlockState(bp);
 			if (!st.isAir()) {
 				String t = st.getBlock().getName().getString() + "  " + bp.getX() + " " + bp.getY() + " " + bp.getZ();
-				g.drawString(mc.font, t, sw / 2 - mc.font.width(t) / 2, sh / 2 + 14, ACCENT);
+				g.drawString(mc.font, t, sw / 2 - mc.font.width(t) / 2, sh / 2 + 14, accentColor());
 			}
 		}
 
@@ -569,7 +580,7 @@ public class ExampleModClient implements ClientModInitializer {
 		if (visual.crosshair.value) {
 			int cx = sw / 2;
 			int cy = sh / 2;
-			g.fill(cx - 1, cy - 1, cx + 1, cy + 1, ACCENT);
+			g.fill(cx - 1, cy - 1, cx + 1, cy + 1, accentColor());
 		}
 
 		if (pvp.hitIndicator.value && now < hitMarkerUntil) {
@@ -635,7 +646,6 @@ public class ExampleModClient implements ClientModInitializer {
 		final int type;
 		final Object setting;
 		final int y;
-
 		Row(int type, Object setting, int y) {
 			this.type = type;
 			this.setting = setting;
