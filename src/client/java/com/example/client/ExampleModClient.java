@@ -159,6 +159,7 @@ public class ExampleModClient implements ClientModInitializer {
 				p.setSprinting(true);
 			}
 		}
+
 		if (pvp.autoPerspective.value) {
 			if (p.isFallFlying() && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
 				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -229,9 +230,7 @@ public class ExampleModClient implements ClientModInitializer {
 	}
 
 	static boolean isKeyDown(long win, KeyMapping km) {
-		InputConstants.Key k = km.getKey();
-		if (k.getType() != InputConstants.Type.KEYSYM) return km.isDown();
-		return GLFW.glfwGetKey(win, k.getValue()) == GLFW.GLFW_PRESS;
+		return km.isDown();
 	}
 
 	static double[] project(Vec3 cam, float yawDeg, float pitchDeg, double fovDeg, int w, int h, double tx, double ty, double tz) {
