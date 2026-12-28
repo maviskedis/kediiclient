@@ -159,7 +159,6 @@ public class ExampleModClient implements ClientModInitializer {
 				p.setSprinting(true);
 			}
 		}
-
 		if (pvp.autoPerspective.value) {
 			if (p.isFallFlying() && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
 				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -793,8 +792,8 @@ public class ExampleModClient implements ClientModInitializer {
 		}
 
 		@Override
-		public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-			scroll -= sy * 14;
+		public boolean mouseScrolled(double mx, double my, double delta) {
+			scroll -= delta * 14;
 			return true;
 		}
 	}
